@@ -1,6 +1,13 @@
 (function loadRaidData(root) {
   const image = (shortname) => `https://files.facepunch.com/rust/item/${shortname}_512.png`;
 
+  const metadata = {
+    verifiedOn: '2026-07-13',
+    platform: 'Vanilla PC',
+    explosiveAmmoWeapon: 'Semi-Automatic Rifle',
+    assumptions: 'Full destruction from full health; direct hits; no weapon modifiers'
+  };
+
   const methods = {
     c4: {
       id: 'c4',
@@ -32,7 +39,7 @@
       fullName: 'Explosive 5.56 Rifle Ammo',
       costs: { sulfur: 25, charcoal: 30, metalFragments: 5 },
       image: image('ammo.rifle.explosive'),
-      note: 'Rounds shown, not ammo stacks'
+      note: 'Per-round cost; counts assume unmodified SAR direct hits'
     },
     molotov: {
       id: 'molotov',
@@ -60,7 +67,7 @@
       methods: [
         { method: 'molotov', count: 4 },
         { method: 'satchel', count: 3 },
-        { method: 'explosiveAmmo', count: 42 },
+        { method: 'explosiveAmmo', count: 49 },
         { method: 'c4', count: 1 },
         { method: 'rocket', count: 2 }
       ]
@@ -227,7 +234,7 @@
     }
   ];
 
-  const data = { methods, targets, image };
+  const data = { metadata, methods, targets, image };
   if (typeof module !== 'undefined' && module.exports) module.exports = data;
   root.RAID_DATA = data;
 })(typeof window !== 'undefined' ? window : globalThis);

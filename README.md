@@ -18,10 +18,13 @@ node --check app.js
 node --check data.js
 ```
 
-Raid values are intended for current vanilla Rust and represent full destruction from the hard side where a building side applies. Fire damage can vary with placement.
+Raid values were audited on July 13, 2026 for vanilla PC Rust. They represent full destruction from full health and the hard side where a building side applies. Explosive-ammo counts assume direct hits from an unmodified Semi-Automatic Rifle because the weapon's projectile damage can slightly change the required count. Fire damage can vary with placement.
 
 ## Data references
 
-- [Official Rust item database](https://wiki.facepunch.com/rust/Items_Overview) for item names, recipes, and images.
-- [RustHelp](https://rusthelp.com/) for current entity durability cross-checks.
-- [Rustbench raid calculator](https://www.rustbench.com/tools/raid) for current vanilla sulfur and explosive counts.
+- [Official Rust item database](https://wiki.facepunch.com/rust/Items_Overview) for canonical item names and shortnames.
+- [RustHelp](https://rusthelp.com/) for current crafting recipes, health, and raw-material cross-checks.
+- [RustClash item database](https://wiki.rustclash.com/) for weapon-specific, game-derived durability values refreshed in July 2026.
+- [WikiRust raid chart](https://wikirust.com/) for an independently verified July 2026 explosive-count cross-check.
+
+Raw material totals recursively include crafted ingredients. For example, one rocket includes the materials in its gunpowder and ten explosives; workbench efficiency bonuses are not included.

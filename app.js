@@ -1,5 +1,5 @@
 (function startRaidWiki() {
-  const { methods, targets } = window.RAID_DATA;
+  const { metadata, methods, targets } = window.RAID_DATA;
   const searchInput = document.querySelector('#search');
   const clearButton = document.querySelector('#clear-search');
   const resultsElement = document.querySelector('#results');
@@ -8,6 +8,16 @@
   const emptyState = document.querySelector('#empty-state');
   const detailElement = document.querySelector('#detail');
   const filters = document.querySelector('#filters');
+
+  const verifiedDate = new Date(`${metadata.verifiedOn}T12:00:00`);
+  const verifiedLabel = verifiedDate.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric'
+  });
+  document.querySelector('.patch-note').textContent = `VANILLA / VERIFIED ${verifiedLabel.toUpperCase()}`;
+  document.querySelector('footer p').textContent =
+    `Hard-side ${metadata.platform} values verified ${verifiedLabel}. Explosive ammo assumes unmodified ${metadata.explosiveAmmoWeapon} direct hits. Fire damage can vary with placement.`;
 
   let activeCategory = 'all';
   let selectedId = 'stone-wall';
