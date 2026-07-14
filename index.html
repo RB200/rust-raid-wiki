@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171a1c">
+    <title>Breach - Rust Raid Wiki</title>
+    <link rel="preconnect" href="https://files.facepunch.com">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Breach raid wiki home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>BREACH</span>
+      </a>
+      <div class="patch-note"><span></span> VANILLA · JUL 2026</div>
+    </header>
+
+    <main class="app-shell">
+      <section class="finder" aria-labelledby="page-title">
+        <div class="finder-heading">
+          <p class="eyebrow">RUST RAID REFERENCE</p>
+          <h1 id="page-title">What are you going through?</h1>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+          <input
+            id="search"
+            type="search"
+            placeholder="Try “wood wall” or “garage door”"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search raid targets"
+            aria-controls="results"
+          >
+          <button id="clear-search" class="clear-search" type="button" aria-label="Clear search" title="Clear search">×</button>
+        </div>
+
+        <nav id="filters" class="filters" aria-label="Target category">
+          <button class="filter active" type="button" data-category="all">All</button>
+          <button class="filter" type="button" data-category="building">Building</button>
+          <button class="filter" type="button" data-category="doors">Doors</button>
+          <button class="filter" type="button" data-category="external">External</button>
+          <button class="filter" type="button" data-category="deployables">Deployables</button>
+        </nav>
+
+        <div class="workspace">
+          <section class="result-pane" aria-labelledby="results-label">
+            <div class="section-label-row">
+              <h2 id="results-label">Common targets</h2>
+              <span id="result-count"></span>
+            </div>
+            <div id="results" class="results" role="listbox" aria-label="Raid targets"></div>
+            <div id="empty-state" class="empty-state" hidden>
+              <strong>No target found</strong>
+              <span>Try a material, door type, or structure name.</span>
+            </div>
+          </section>
+
+          <article id="detail" class="detail" aria-live="polite" tabindex="-1"></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Hard-side vanilla values. Fire damage can vary with placement. Explosive ammo uses current per-round crafting cost.</p>
+      <p>Rust is a trademark of Facepunch Studios. This project is not affiliated with Facepunch.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
